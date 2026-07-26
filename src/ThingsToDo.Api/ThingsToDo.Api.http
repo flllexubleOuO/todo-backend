@@ -1,0 +1,25 @@
+@host = http://localhost:5080
+
+### Liveness
+GET {{host}}/health/live
+
+### Readiness
+GET {{host}}/health/ready
+
+### OpenAPI
+GET {{host}}/openapi/v1.json
+
+### Create a todo
+POST {{host}}/api/v1/todos
+Content-Type: application/json
+
+{
+  "title": "Deploy the API to AWS",
+  "description": "Add Terraform after the local backend is stable"
+}
+
+### List todos
+GET {{host}}/api/v1/todos
+
+### Filter completed todos
+GET {{host}}/api/v1/todos?completed=true
